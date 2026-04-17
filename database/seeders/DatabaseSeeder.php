@@ -7,28 +7,24 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // Create 5 test users
+        // Default admin — credentials come from .env (ADMIN_EMAIL / ADMIN_PASSWORD)
+        User::firstOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
+            [
+                'name'     => env('ADMIN_NAME', 'Admin'),
+                'password' => env('ADMIN_PASSWORD', 'change_me_in_production'),
+                'role'     => 'admin',
+            ]
+        );
+
+        // Generic test users (dev/staging only)
         User::factory(5)->create();
 
-        // Create one specific test user (the 'hashed' cast handles password hashing)
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => 'password',
-        ]);
-
         /**
-         * Add your custom seeders here
-         * Example:
-         * $this->call([
-         *     PostSeeder::class,
-         *     CommentSeeder::class,
-         * ]);
+         * Add your custom seeders here:
+         * $this->call([PostSeeder::class]);
          */
     }
 }

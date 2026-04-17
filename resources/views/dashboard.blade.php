@@ -5,9 +5,16 @@
 @section('content')
 <div class="container">
     <div class="row mb-4">
-        <div class="col">
-            <h1>Dashboard</h1>
-            <p class="text-muted">Welcome, {{ auth()->user()->name }}!</p>
+        <div class="col d-flex justify-content-between align-items-start">
+            <div>
+                <h1 class="mb-0">Dashboard</h1>
+                <p class="text-muted mb-0">Welcome, {{ auth()->user()->name }}!</p>
+            </div>
+            @if(auth()->user()->isAdmin())
+                <a href="{{ route('admin.dashboard') }}" class="btn btn-danger btn-sm">
+                    &#9733; Admin Panel
+                </a>
+            @endif
         </div>
     </div>
 

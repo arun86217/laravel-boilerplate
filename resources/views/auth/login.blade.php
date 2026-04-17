@@ -31,7 +31,10 @@
                         @enderror
                     </div>
 
-                    <button type="submit" class="btn btn-dark w-100 mb-3">Login</button>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <button type="submit" class="btn btn-dark px-4">Login</button>
+                        <a href="{{ route('password.request') }}" class="small text-muted">Forgot password?</a>
+                    </div>
                 </form>
 
                 <div class="text-center">
