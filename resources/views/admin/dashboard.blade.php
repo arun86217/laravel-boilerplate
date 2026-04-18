@@ -13,7 +13,7 @@
 
 {{-- Stats --}}
 <div class="row g-3 mb-4">
-    <div class="col-md-4">
+    <div class="col-sm-4">
         <div class="card shadow-sm border-0">
             <div class="card-body text-center py-4">
                 <h2 class="fw-bold text-primary mb-1">{{ $totalUsers }}</h2>
@@ -21,7 +21,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-sm-4">
         <div class="card shadow-sm border-0">
             <div class="card-body text-center py-4">
                 <h2 class="fw-bold text-danger mb-1">{{ $adminCount }}</h2>
@@ -29,7 +29,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-sm-4">
         <div class="card shadow-sm border-0">
             <div class="card-body text-center py-4">
                 <h2 class="fw-bold text-success mb-1">{{ $totalUsers - $adminCount }}</h2>
@@ -46,20 +46,21 @@
         <a href="{{ route('admin.users') }}" class="btn btn-sm btn-outline-light">View All</a>
     </div>
     <div class="card-body p-0">
+        <div class="table-responsive">
         <table class="table table-hover mb-0">
             <thead class="table-light">
                 <tr>
                     <th>Name</th>
-                    <th>Email</th>
+                    <th class="hide-mobile">Email</th>
                     <th>Role</th>
-                    <th>Joined</th>
+                    <th class="hide-mobile">Joined</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($latestUsers as $user)
                     <tr>
                         <td>{{ $user->name }}</td>
-                        <td>{{ $user->email }}</td>
+                        <td class="hide-mobile">{{ $user->email }}</td>
                         <td>
                             @if($user->isAdmin())
                                 <span class="badge bg-danger">Admin</span>
@@ -67,13 +68,14 @@
                                 <span class="badge bg-secondary">User</span>
                             @endif
                         </td>
-                        <td class="text-muted small">{{ $user->created_at->format('M j, Y') }}</td>
+                        <td class="text-muted small hide-mobile">{{ $user->created_at->format('M j, Y') }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="4" class="text-center text-muted py-3">No users yet.</td></tr>
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 @endsection

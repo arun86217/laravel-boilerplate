@@ -1,0 +1,11 @@
+{
+    "name": "Laravel Boilerplate",
+    "short_name": "Boilerplate",
+    "description": "A production-ready Laravel boilerplate with security, authentication, and MySQL pre-configured.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8f9fa",
+    "theme_color": "#212529",
+    "orientation": "any",
+    "icons": []
+}

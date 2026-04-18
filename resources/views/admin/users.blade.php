@@ -10,28 +10,29 @@
 
 <div class="card shadow-sm">
     <div class="card-body p-0">
+        <div class="table-responsive">
         <table class="table table-hover mb-0">
             <thead class="table-dark">
                 <tr>
-                    <th>#</th>
+                    <th class="hide-mobile">#</th>
                     <th>Name</th>
-                    <th>Email</th>
+                    <th class="hide-mobile">Email</th>
                     <th>Role</th>
-                    <th>Verified</th>
-                    <th>Joined</th>
+                    <th class="hide-mobile">Verified</th>
+                    <th class="hide-mobile">Joined</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($users as $user)
                     <tr>
-                        <td class="text-muted small">{{ $user->id }}</td>
+                        <td class="text-muted small hide-mobile">{{ $user->id }}</td>
                         <td>
                             {{ $user->name }}
                             @if($user->id === auth()->id())
                                 <span class="badge bg-primary ms-1">You</span>
                             @endif
                         </td>
-                        <td>{{ $user->email }}</td>
+                        <td class="hide-mobile">{{ $user->email }}</td>
                         <td>
                             @if($user->isAdmin())
                                 <span class="badge bg-danger">Admin</span>
@@ -39,20 +40,21 @@
                                 <span class="badge bg-secondary">User</span>
                             @endif
                         </td>
-                        <td>
+                        <td class="hide-mobile">
                             @if($user->email_verified_at)
                                 <span class="text-success small">&#10003; Verified</span>
                             @else
                                 <span class="text-warning small">Unverified</span>
                             @endif
                         </td>
-                        <td class="text-muted small">{{ $user->created_at->format('M j, Y') }}</td>
+                        <td class="text-muted small hide-mobile">{{ $user->created_at->format('M j, Y') }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="text-center text-muted py-3">No users found.</td></tr>
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
     @if($users->hasPages())
         <div class="card-footer">

@@ -3,8 +3,8 @@
 @section('title', 'Terms of Service - ' . config('app.name'))
 
 @section('content')
-<div class="row">
-    <div class="col-md-10 offset-md-1">
+<div class="row justify-content-center">
+    <div class="col-md-10" style="max-width:900px;">
         <div class="card shadow-sm">
             <div class="card-header bg-dark text-white">
                 <h2 class="mb-0">Terms of Service</h2>
